@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaze – Shared e-scooters for E-JUST campus</title>
+<meta name="description" content="Kaze is a shared electric scooter service that gets E-JUST students and staff across campus in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#212529;--sand:#E9ECEF;--paper:#E9ECEF;--alt:#DEE2E6;--card:#F8F9FA;--sun:#FB5607;--purple:#8338EC;--ink:#212529;--muted:#495057;--line:#ced4da;
+--head:'Sora','Segoe UI',Arial,sans-serif;--body:'Noto Sans','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:5;background:var(--indigo);color:var(--sand)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.3rem;text-decoration:none}
+.logo span{color:var(--sun)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
+nav a{text-decoration:none}
+nav ul a:hover{color:var(--sun)}
+.hero{background:var(--indigo);color:var(--sand);padding:72px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:800;max-width:14ch}
+.hero p.lead{margin-top:20px;max-width:46ch;font-size:1.15rem;color:#ced4da}
+.btns{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-family:var(--head);font-size:.95rem}
+.btn.primary{background:var(--sun);color:var(--indigo)}
+.btn.primary:hover{background:#ff6d2b}
+.btn.ghost{background:var(--purple);color:#fff}
+.btn.ghost:hover{background:#9455f0}
+.map{margin-top:40px;width:100%;height:auto;display:block}
+.map .route{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.map .route{animation:none;stroke-dashoffset:0}}
+section{padding:80px 0}
+section.alt{background:var(--alt)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px;max-width:20ch}
+.sub{color:var(--muted);max-width:56ch;margin-bottom:36px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.cols h3{font-size:1.15rem;margin-bottom:8px}
+.cols p{color:var(--muted);font-size:.97rem}
+.stat{font-family:var(--head);font-weight:800;font-size:2.6rem;color:var(--purple)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:3px solid var(--purple)}
+.step{padding:22px 22px 10px 0}
+.step b{font-family:var(--head);color:#fff;background:var(--purple);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:12px}
+.step h3{font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+.calc{background:var(--indigo);color:var(--sand);border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.calc h2{color:var(--sand)}
+.calc label{display:block;font-weight:600;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--purple)}
+.out{font-family:var(--head);font-size:3rem;font-weight:800;color:var(--sun)}
+.out small{font-size:1rem;color:var(--sand);font-weight:500}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tier{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:26px}
+.tier.hot{border-color:var(--purple);border-width:3px}
+.tier h3{margin-bottom:4px}
+.price{font-family:var(--head);font-size:1.9rem;font-weight:800;margin:6px 0 10px}
+.tier ul{list-style:none;color:var(--muted);font-size:.95rem}
+.tier li{padding:4px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.97rem;margin-top:10px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--head);font-size:.9rem}
+.scroll{overflow-x:auto}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.person .av{width:76px;height:76px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:1.5rem;margin-bottom:10px}
+.person p{color:var(--muted);font-size:.92rem}
+form{display:grid;gap:14px;max-width:520px}
+input[type=text],input[type=email],select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{border-color:var(--purple);outline:none}
+button.btn{border:0;cursor:pointer;justify-self:start}
+#msg{font-weight:600;color:var(--purple)}
+footer{background:var(--indigo);color:#adb5bd;padding:34px 0;font-size:.92rem}
+@media (max-width:720px){nav ul{display:none}.calc{grid-template-columns:1fr;padding:26px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">Ka<span>ze</span></a>
+<ul><li><a href="#problem">Problem</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#business">Business</a></li><li><a href="#team">Team</a></li></ul>
+<a class="btn primary" href="#join" style="padding:9px 18px">Join waitlist</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p style="font-family:var(--head);color:var(--sun);font-weight:700;letter-spacing:.08em;margin-bottom:14px">風 KAZE &middot; JAPANESE FOR &ldquo;WIND&rdquo;</p>
+<h1>Cross campus in four minutes.</h1>
+<p class="lead">Kaze is a shared electric scooter service for the Egypt-Japan University of Science and Technology. Unlock one at any station, ride to class, and park it at the next.</p>
+<div class="btns"><a class="btn primary" href="#join">Join the waitlist</a><a class="btn ghost" href="#how">See how it works</a></div>
+<svg class="map" viewBox="0 0 1000 250" role="img" aria-label="Scooter route linking campus stations: Dorms, Library, Engineering, Cafeteria and Main Gate">
+<path class="route" d="M60 190 C200 190 200 70 330 90 S480 190 600 140 S780 40 930 100" fill="none" stroke="#FB5607" stroke-width="6" stroke-linecap="round"/>
+<g fill="#E9ECEF"><circle cx="60" cy="190" r="12"/><circle cx="330" cy="90" r="12"/><circle cx="600" cy="140" r="12"/><circle cx="930" cy="100" r="12"/></g>
+<g fill="#212529"><circle cx="60" cy="190" r="5"/><circle cx="330" cy="90" r="5"/><circle cx="600" cy="140" r="5"/><circle cx="930" cy="100" r="5"/></g>
+<g fill="#E9ECEF" font-family="Sora,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">
+<text x="60" y="228">Dorms</text><text x="330" y="62">Library</text><text x="600" y="182">Engineering</text><text x="930" y="75">Main gate</text></g>
+</svg>
+</div></header>
+
+<section id="problem"><div class="wrap">
+<h2>Our campus is bigger than a walk between classes.</h2>
+<p class="sub">E-JUST sits on open desert land in Borg El Arab. Distances are long, shade is limited, and the gap between lectures is short.</p>
+<div class="cols">
+<div><div class="stat">15+ min</div><h3>Walking between far buildings</h3><p>Replace with your own measured walking times between dorms, labs and the gate.</p></div>
+<div><div class="stat">Heat</div><h3>Summer sun on the way to class</h3><p>Students arrive late and tired, or skip the library trip altogether.</p></div>
+<div><div class="stat">Few</div><h3>Transport options inside campus</h3><p>Shuttles run on fixed schedules and do not reach every building.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+<h2>Pick up, ride, park.</h2>
+<p class="sub">No staff needed at the station. Everything happens from the phone.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Scan the QR code</h3><p>Open Kaze, scan the code on the scooter, and it unlocks.</p></div>
+<div class="step"><b>2</b><h3>Ride on campus paths</h3><p>Speed is capped at 20 km/h and the scooter stays inside the campus geofence.</p></div>
+<div class="step"><b>3</b><h3>Park at any station</h3><p>Lock it at a marked bay. The ride ends and your fare is charged.</p></div>
+<div class="step"><b>4</b><h3>We recharge overnight</h3><p>Our team swaps batteries and checks every scooter each night.</p></div>
+</div>
+</div></section>
+
+<section>
+<div class="wrap"><div class="calc">
+<div><h2>Estimate your fare</h2><p style="color:#ced4da">Drag the slider to see what a ride costs. Rates are examples, so replace them with your pricing.</p></div>
+<div>
+<label for="min">Ride length: <span id="minv">6</span> minutes</label>
+<input id="min" type="range" min="1" max="30" value="6">
+<div class="out" id="fare" aria-live="polite"></div>
+<small style="color:#ced4da">Unlock fee 3 EGP + 1.5 EGP per minute</small>
+</div>
+</div></div>
+</section>
+
+<section class="alt" id="pricing"><div class="wrap">
+<h2>Simple prices for students.</h2>
+<p class="sub">Example pricing. Update the numbers after you finish your cost analysis.</p>
+<div class="tiers">
+<div class="tier"><h3>Pay as you go</h3><div class="price">3 EGP + 1.5/min</div><ul><li>No commitment</li><li>Any station</li><li>Pay in app</li></ul></div>
+<div class="tier hot"><h3>Semester pass</h3><div class="price">600 EGP</div><ul><li>Unlimited 15-minute rides</li><li>Priority at peak hours</li><li>Best for daily commuters</li></ul></div>
+<div class="tier"><h3>Staff and faculty</h3><div class="price">900 EGP</div><ul><li>Unlimited 20-minute rides</li><li>Monthly billing option</li><li>Invoice for the department</li></ul></div>
+</div>
+</div></section>
+
+<section id="business"><div class="wrap">
+<h2>The business at a glance.</h2>
+<p class="sub">A summary for your course evaluators. Replace each cell with your own research.</p>
+<div class="scroll"><table>
+<tr><th>Customers</th><td>E-JUST students, faculty, staff and visitors</td></tr>
+<tr><th>Problem</th><td>Long walking distances and heat inside campus</td></tr>
+<tr><th>Solution</th><td>Geofenced shared e-scooters with app unlock and overnight charging</td></tr>
+<tr><th>Revenue</th><td>Ride fares, semester passes, advertising on scooters and stations</td></tr>
+<tr><th>Main costs</th><td>Scooters, batteries, maintenance, app hosting, staff time</td></tr>
+<tr><th>Advantage</th><td>One closed campus means fewer rules, safer paths and a ready customer base</td></tr>
+<tr><th>Next step</th><td>Pilot with 10 scooters and 3 stations for one semester</td></tr>
+</table></div>
+</div></section>
+
+<section class="alt" id="team"><div class="wrap">
+<h2>The team.</h2>
+<p class="sub">Add your names, majors and roles.</p>
+<div class="team">
+<div class="person"><div class="av">A</div><h3>Your name</h3><p>CEO. Strategy and partnerships.</p></div>
+<div class="person"><div class="av">B</div><h3>Team member</h3><p>CTO. App and scooter hardware.</p></div>
+<div class="person"><div class="av">C</div><h3>Team member</h3><p>Operations. Maintenance and safety.</p></div>
+<div class="person"><div class="av">D</div><h3>Team member</h3><p>Finance and marketing.</p></div>
+</div>
+</div></section>
+
+<section id="join"><div class="wrap">
+<h2>Be first to ride.</h2>
+<p class="sub">Leave your email and we will tell you when the pilot starts.</p>
+<form id="f">
+<input type="text" id="n" placeholder="Your name" aria-label="Your name" required>
+<input type="email" id="e" placeholder="Your university email" aria-label="Your university email" required>
+<select id="r" aria-label="I am a"><option>Student</option><option>Faculty or staff</option><option>Visitor</option></select>
+<button class="btn primary" type="submit">Join waitlist</button>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+
+<footer><div class="wrap">Kaze is a student project for an entrepreneurship course at the Egypt-Japan University of Science and Technology. It is not an official E-JUST service.</div></footer>
+
+<script>
+var m=document.getElementById('min'),mv=document.getElementById('minv'),fare=document.getElementById('fare');
+function upd(){mv.textContent=m.value;fare.innerHTML=(3+1.5*m.value).toFixed(1)+' <small>EGP</small>'}
+m.addEventListener('input',upd);upd();
+document.getElementById('f').addEventListener('submit',function(ev){
+ev.preventDefault();
+var n=document.getElementById('n').value,e=document.getElementById('e').value,r=document.getElementById('r').value;
+// Demo only: opens an email draft. Replace the address with your team email.
+location.href='mailto:team@example.com?subject='+encodeURIComponent('Kaze waitlist')+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nRole: '+r);
+document.getElementById('msg').textContent='Thanks '+n+'! Your email app should open to send your request.';
+});
+</script>
+</body>
+</html>
